@@ -1,3 +1,36 @@
+# PDF Manual Duplex
+
+[简体中文](#pdf-手动双面打印助手)
+
+Print double-sided on a printer that only prints one side at a time. This command-line tool splits a PDF into two files: print the odd-numbered pages first, reload the stack, then print the even-numbered pages. It processes your PDFs locally and never sends anything to the printer.
+
+## Quick start
+
+Requires Python 3.10 or later. Download or clone this repository, open a terminal in the project folder, and run:
+
+```sh
+python -m pip install -r requirements.txt
+python duplex.py "document.pdf"
+```
+
+On macOS or Linux, use `python3` if `python` is not available. By default, the tool creates a new `document-duplex` folder containing `01-odd.pdf` and `02-even.pdf`. A one-page PDF only produces the first file. Use `-o "output-folder"` to choose a different folder; the tool won't overwrite an existing one.
+
+## Calibrate with four pages first
+
+1. Start with a test PDF clearly numbered 1 through 4. Print every page of `01-odd.pdf` in single-sided mode. Once both sheets are out, note which side faces up and which edge came out first.
+2. Reload the stack and print every page of `02-even.pdf`. Check that pages 1 and 2 are on the same sheet, pages 3 and 4 are on the other, and both sides are upright.
+3. If the pages are paired incorrectly, try regenerating the files with `--reverse-even` in a new output folder. If the back is upside down, change which edge goes into the tray first. The right orientation depends on your printer.
+
+For both passes, select **all pages**, **single-sided**, and **one page per sheet**. Keep the printer's odd/even filtering and reverse-order settings off. For a multi-page document with an odd page count, the tool adds a blank back to keep the stack aligned. Turn off **Skip blank pages** if your printer offers it. Print one job at a time and test mixed paper sizes separately.
+
+## Tests and limitations
+
+Run `python -m unittest -v` to check the PDF output. The tests verify the split, page order, and blank-page handling, not how an individual printer feeds paper. Encrypted PDFs, direct printing, and batch queues are not supported.
+
+Licensed under the [MIT License](LICENSE).
+
+---
+
 # PDF 手动双面打印助手
 
 给没有自动双面的打印机准备两份 PDF：先打奇数页，等出纸后再翻纸，打偶数页。工具在本地处理文件，不联网、不上传，也不会替你发送打印作业。Windows、macOS、Linux 都可以运行命令行版。
